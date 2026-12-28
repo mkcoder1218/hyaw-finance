@@ -816,3 +816,8 @@ select,
   line-height: 1.4;
   color: #71717A;
 }
+
+/* Keep every button label at the requested medium weight */
+button {
+  font-weight: 500 !important;
+}
