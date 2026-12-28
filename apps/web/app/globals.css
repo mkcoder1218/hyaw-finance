@@ -705,7 +705,7 @@ button[class*="bg-destructive"]:hover:not(:disabled) {
 }
 
 body {
-  font-family: inherit;
+  font-family: var(--font-geist-sans), Geist, sans-serif;
   font-size: 14px;
   font-weight: 400;
   color: #18181B;
