@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, Building2, Check, Eye, EyeOff, History, LayoutDashboard, Plus, ReceiptText, Wallet, X } from "lucide-react";
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Input, Label } from "@hyaw/ui";
+import { ArrowDownLeft, ArrowUpRight, Building2, Check, Eye, EyeOff, History, LayoutDashboard, Menu, Plus, ReceiptText, Wallet, X } from "lucide-react";
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Sheet, SheetContent, SheetTitle } from "@hyaw/ui";
 import { money, seed, totals, type Entry, type Kind } from "../../../libs/finance/model";
 
 type Tab = "Overview" | "Transactions" | "Debts" | "Capital" | "Approvals" | "Activity";
@@ -14,6 +14,49 @@ const tabs: Array<{ name: Tab; icon: typeof LayoutDashboard }> = [
   { name: "Debts", icon: Wallet }, { name: "Capital", icon: Building2 },
   { name: "Approvals", icon: Check }, { name: "Activity", icon: History }
 ];
+
+
+type SidebarContentProps = {
+  workspaces: Workspace[];
+  workspaceId: string;
+  activeTab: Tab;
+  onWorkspaceChange: (workspaceId: string) => void;
+  onCreateWorkspace: () => void;
+  onTabChange: (tab: Tab) => void;
+};
+
+function SidebarContent({
+  workspaces,
+  workspaceId,
+  activeTab,
+  onWorkspaceChange,
+  onCreateWorkspace,
+  onTabChange
+}: SidebarContentProps) {
+  return (
+    <div className="sidebar-content">
+      <div className="brand"><span>h.</span> hyaw<span className="brand-accent">.</span><small>FINANCE</small></div>
+      <Select value={workspaceId} onValueChange={onWorkspaceChange}>
+        <SelectTrigger className="workspace-select" aria-label="Select workspace">
+          <SelectValue placeholder="Select workspace" />
+        </SelectTrigger>
+        <SelectContent>
+          {workspaces.map((item) => <SelectItem key={item.id} value={item.id}>{item.name}</SelectItem>)}
+        </SelectContent>
+      </Select>
+      <Button className="workspace-button" variant="outline" size="sm" onClick={onCreateWorkspace}><Plus className="h-4 w-4" />New workspace</Button>
+      <p className="nav-label">Management</p>
+      <nav className="sidebar-nav">
+        {tabs.map(({ name, icon: Icon }) => (
+          <Button key={name} variant={activeTab === name ? "secondary" : "ghost"} size="sm" className="nav-item" onClick={() => onTabChange(name)}>
+            <Icon className="h-4 w-4" /><span>{name}</span>
+          </Button>
+        ))}
+      </nav>
+      <div className="sidebar-note">Demo mode<br /><span>Local browser data · no authentication</span></div>
+    </div>
+  );
+}
 
 function TransactionTable({ records, onApprove, onReject }: { records: Entry[]; onApprove: (entry: Entry) => void; onReject: (entry: Entry) => void }) {
   return (
@@ -45,6 +88,7 @@ export default function Page() {
   const [hidden, setHidden] = useState(false);
   const [modal, setModal] = useState<Kind | "workspace" | null>(null);
   const [ready, setReady] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -96,18 +140,48 @@ export default function Page() {
     record(workspace.entries.map((item) => item.id === entry.id ? { ...item, status } : item), (status === "approved" ? "Approved " : "Rejected ") + entry.title);
   }
 
+  function handleTabChange(nextTab: Tab) {
+    setTab(nextTab);
+    setFilter("all");
+    setMobileMenuOpen(false);
+  }
+
   const openNew = () => setModal(tab === "Debts" ? "debt" : tab === "Capital" ? "capital" : tab === "Approvals" ? "request" : "income");
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand"><span>h.</span> hyaw<span className="brand-accent">.</span><small>FINANCE</small></div>
-        <select className="workspace-select" value={workspace.id} onChange={(event) => setWorkspaceId(event.target.value)}>{workspaces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
-        <Button className="workspace-button" variant="outline" size="sm" onClick={() => setModal("workspace")}><Plus className="h-4 w-4" />New workspace</Button>
-        <p className="nav-label">Management</p>
-        <nav className="sidebar-nav">{tabs.map(({ name, icon: Icon }) => <Button key={name} variant={tab === name ? "secondary" : "ghost"} size="sm" className="nav-item" onClick={() => { setTab(name); setFilter("all"); }}><Icon className="h-4 w-4" /><span>{name}</span></Button>)}</nav>
-        <div className="sidebar-note">Demo mode<br /><span>Local browser data · no authentication</span></div>
+      <aside className="sidebar desktop-sidebar">
+        <SidebarContent
+          workspaces={workspaces}
+          workspaceId={workspace.id}
+          activeTab={tab}
+          onWorkspaceChange={setWorkspaceId}
+          onCreateWorkspace={() => setModal("workspace")}
+          onTabChange={handleTabChange}
+        />
       </aside>
+
+      <div className="mobile-navigation">
+        <div className="mobile-header">
+          <div className="brand mobile-brand"><span>h.</span> hyaw<span className="brand-accent">.</span><small>FINANCE</small></div>
+          <Button className="mobile-menu-trigger" variant="outline" size="icon" onClick={() => setMobileMenuOpen(true)} aria-label="Open navigation">
+            <Menu className="h-4 w-4" />
+          </Button>
+        </div>
+        <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+          <SheetContent side="left" className="mobile-sheet">
+            <SheetTitle className="sr-only">Finance navigation</SheetTitle>
+            <SidebarContent
+              workspaces={workspaces}
+              workspaceId={workspace.id}
+              activeTab={tab}
+              onWorkspaceChange={setWorkspaceId}
+              onCreateWorkspace={() => setModal("workspace")}
+              onTabChange={handleTabChange}
+            />
+          </SheetContent>
+        </Sheet>
+      </div>
 
       <main className="main-area">
         <div className="content-shell">
