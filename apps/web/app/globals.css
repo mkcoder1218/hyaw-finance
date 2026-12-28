@@ -1,1 +1,33 @@
-@import "tailwindcss";@theme{--color-background:#fbfcfb;--color-foreground:#17211b;--color-card:#fff;--color-card-foreground:#17211b;--color-primary:#185c3c;--color-primary-foreground:#fff;--color-muted:#f2f5f3;--color-muted-foreground:#66736b;--color-border:#dfe5e1;--color-input:#d4ddd7;--color-ring:#3d8a67;--color-success:#26734d;--color-warning:#9a6a1f;--color-destructive:#b84a45;--color-destructive-foreground:#fff}:root{font-family:Arial,Helvetica,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--color-background)}button,input,select{font:inherit}
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f7f8f7;
+  --color-foreground: #202522;
+  --color-card: #fcfdfc;
+  --color-card-foreground: #202522;
+  --color-primary: #2f6b4d;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #eef1ef;
+  --color-muted-foreground: #737b76;
+  --color-border: #dfe3e0;
+  --color-input: #d4dad5;
+  --color-ring: #6a9b7f;
+  --color-accent: #6b9e7d;
+  --color-success: #3f795a;
+  --color-warning: #8d7442;
+  --color-destructive: #a95b57;
+  --color-destructive-foreground: #ffffff;
+}
+
+:root { font-family: Arial, Helvetica, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-background); }
+button, input, select { font: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
