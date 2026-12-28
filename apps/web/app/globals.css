@@ -404,3 +404,27 @@ button:active:not(:disabled) {
   background: var(--color-primary);
   color: white;
 }
+
+
+/* Explicit color hover states for shared button variants */
+button[class*="bg-primary"]:hover:not(:disabled),
+.record-dialog form > button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 86%, white);
+  border-color: color-mix(in srgb, var(--color-primary) 86%, white);
+}
+
+button[class*="bg-background"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-accent) 10%, white);
+  border-color: color-mix(in srgb, var(--color-accent) 42%, #E4E4E7);
+}
+
+button[class*="bg-accent/10"]:hover:not(:disabled),
+button[class*="hover:bg-accent/10"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-accent) 20%, white);
+  border-color: color-mix(in srgb, var(--color-accent) 34%, #E4E4E7);
+}
+
+button[class*="bg-destructive"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-destructive) 86%, white);
+  border-color: color-mix(in srgb, var(--color-destructive) 86%, white);
+}
