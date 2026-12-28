@@ -249,3 +249,41 @@ button {
   border-color: transparent;
   background: color-mix(in srgb, var(--color-accent) 14%, white);
 }
+
+
+/* Smooth hover and tactile press feedback */
+button {
+  transform: translateZ(0);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 160ms cubic-bezier(.22, 1, .36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 rgba(23, 33, 27, .12);
+  }
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px) scale(.985);
+  box-shadow: 0 1px 0 rgba(23, 33, 27, .08);
+  transition-duration: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition-duration: .01ms;
+  }
+
+  button:hover:not(:disabled),
+  button:active:not(:disabled) {
+    transform: none;
+  }
+}
