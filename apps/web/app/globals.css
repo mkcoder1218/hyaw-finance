@@ -251,29 +251,45 @@ button {
 }
 
 
-/* Smooth hover and tactile press feedback */
+/* Shadcn records and color-only interaction feedback */
+.record-dialog {
+  border-radius: 8px;
+  border-color: #E4E4E7;
+  background: white;
+  padding: 24px;
+}
+
+.record-dialog .modal-form {
+  gap: 16px;
+}
+
+.record-dialog .modal-form > button {
+  width: 100%;
+  background: var(--color-primary);
+  color: white;
+}
+
 button {
   transform: translateZ(0);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition:
-    transform 160ms cubic-bezier(.22, 1, .36, 1),
-    box-shadow 160ms cubic-bezier(.22, 1, .36, 1),
     background-color 160ms ease,
     border-color 160ms ease,
-    color 160ms ease;
+    color 160ms ease,
+    transform 100ms cubic-bezier(.22, 1, .36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
   button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 0 rgba(23, 33, 27, .12);
+    transform: translateZ(0);
+    box-shadow: none;
   }
 }
 
 button:active:not(:disabled) {
   transform: translateY(1px) scale(.985);
-  box-shadow: 0 1px 0 rgba(23, 33, 27, .08);
+  box-shadow: none;
   transition-duration: 80ms;
 }
 
