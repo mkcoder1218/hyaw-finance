@@ -208,3 +208,28 @@ button {
 .transactions-card {
   margin-top: 24px;
 }
+
+
+/* Resolve direct-child selector collisions */
+.brand > span.brand-accent {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.summary-grid > div {
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+  background: white;
+  padding: 24px;
+}
+
+.summary-grid > div > * {
+  padding: 0;
+}
