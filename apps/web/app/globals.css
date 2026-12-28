@@ -239,3 +239,13 @@ button {
   border-color: transparent;
   background: color-mix(in srgb, var(--color-accent) 14%, white);
 }
+
+
+.sidebar-nav .nav-item[class*="hover:bg-accent/10"] {
+  background: transparent;
+}
+
+.sidebar-nav .nav-item[class~="bg-accent/10"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-accent) 14%, white);
+}
