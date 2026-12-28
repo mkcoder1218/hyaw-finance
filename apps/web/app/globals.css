@@ -821,3 +821,9 @@ select,
 button {
   font-weight: 500 !important;
 }
+
+
+/* Round the primary New record action */
+.page-header > button {
+  border-radius: 12px;
+}
