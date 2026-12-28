@@ -233,3 +233,9 @@ button {
 .summary-grid > div > * {
   padding: 0;
 }
+
+
+.sidebar-nav .nav-item[class*="bg-accent/10"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-accent) 14%, white);
+}
